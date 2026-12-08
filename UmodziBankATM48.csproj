@@ -32,10 +32,12 @@
     <Reference Include="System.Windows.Forms" />
   </ItemGroup>
 
-  <ItemGroup>
+<ItemGroup>
     <Compile Include="Program.cs" />
-  </ItemGroup>
-
+    <Compile Include="Models\BankAccount.cs" />
+    <Compile Include="Data\AccountRepository.cs" />
+    <Compile Include="Services\AuthenticationService.cs" />
+</ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 
 </Project>
