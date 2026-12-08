@@ -46,6 +46,10 @@ namespace UmodziBankATM
             TransactionService transactionService =
                 new TransactionService(repository, transactionRepository);
 
+            // Initialize PIN change service.
+            PINChangeService pinChangeService =
+                new PINChangeService(repository, transactionRepository);
+
             Console.WriteLine("=================================");
             Console.WriteLine("       UMODZI BANK ATM");
             Console.WriteLine("=================================");
@@ -85,7 +89,8 @@ namespace UmodziBankATM
                         Console.WriteLine("4. Cash Withdrawal");
                         Console.WriteLine("5. Cash Deposit");
                         Console.WriteLine("6. Fund Transfer");
-                        Console.WriteLine("7. Logout");
+                        Console.WriteLine("7. Change PIN");
+                        Console.WriteLine("8. Logout");
                         Console.Write("Select an option: ");
 
                         string choice = Console.ReadLine();
@@ -182,17 +187,38 @@ namespace UmodziBankATM
                                 break;
 
                             case "7":
-                                Console.WriteLine("Logging out...");
-                                break;
+                                {
+                                    Console.Write("Enter current PIN: ");
+                                    string oldPIN = Console.ReadLine();
+
+                                    Console.Write("Enter new PIN: ");
+                                    string newPIN = Console.ReadLine();
+
+                                    Console.Write("Confirm new PIN: ");
+                                    string confirmPIN = Console.ReadLine();
+
+                                    bool changed = pinChangeService.ChangePIN(
+                                        accountNumber,
+                                        oldPIN,
+                                        newPIN,
+                                        confirmPIN);
+
+                                    Console.WriteLine(changed
+                                        ? "PIN changed successfully."
+                                        : "PIN change failed. Check your details.");
+
+                                    break;
+                                }
 
                             default:
                                 Console.WriteLine("Invalid option. Try again.");
                                 break;
                         }
 
-                        if (choice == "7") {
-                             break; 
-                             }
+                        if (choice == "7")
+                        {
+                            break;
+                        }
                     }
                 }
                 else

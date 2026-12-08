@@ -41,6 +41,7 @@
     <Compile Include="Models\Transaction.cs" />
     <Compile Include="Data\TransactionRepository.cs" />
     <Compile Include="Services\TransactionService.cs" />
+    <Compile Include="Services\PINChangeService.cs" />
 </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 
