@@ -35,6 +35,8 @@ namespace UmodziBankATM
             // Initialize authentication service.
             AuthenticationService authentication =
                 new AuthenticationService(repository);
+                
+            AccountService accountService = new AccountService(repository);
 
             Console.WriteLine("=================================");
             Console.WriteLine("       UMODZI BANK ATM");
