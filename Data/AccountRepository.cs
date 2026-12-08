@@ -1,8 +1,8 @@
 
 using System.Collections.Generic;
-using UmodziBankATM48.Models;
+using UmodziBankATM.Models;
 
-namespace UmodziBankATM48.Data
+namespace UmodziBankATM.Data
 {
     public class AccountRepository
     {

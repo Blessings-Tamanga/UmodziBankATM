@@ -1,6 +1,6 @@
-C:\Users\DELL\Documents\Github_repo\UmodziBankATM48\bin\Debug\UmodziBankATM48.exe
-C:\Users\DELL\Documents\Github_repo\UmodziBankATM48\bin\Debug\UmodziBankATM48.pdb
-C:\Users\DELL\Documents\Github_repo\UmodziBankATM48\obj\Debug\UmodziBankATM48.csproj.AssemblyReference.cache
-C:\Users\DELL\Documents\Github_repo\UmodziBankATM48\obj\Debug\UmodziBankATM48.csproj.CoreCompileInputs.cache
-C:\Users\DELL\Documents\Github_repo\UmodziBankATM48\obj\Debug\UmodziBankATM48.exe
-C:\Users\DELL\Documents\Github_repo\UmodziBankATM48\obj\Debug\UmodziBankATM48.pdb
+C:\Users\DELL\Documents\Github_repo\UmodziBankATM\bin\Debug\UmodziBankATM.exe
+C:\Users\DELL\Documents\Github_repo\UmodziBankATM\bin\Debug\UmodziBankATM.pdb
+C:\Users\DELL\Documents\Github_repo\UmodziBankATM\obj\Debug\UmodziBankATM.csproj.AssemblyReference.cache
+C:\Users\DELL\Documents\Github_repo\UmodziBankATM\obj\Debug\UmodziBankATM.csproj.CoreCompileInputs.cache
+C:\Users\DELL\Documents\Github_repo\UmodziBankATM\obj\Debug\UmodziBankATM.exe
+C:\Users\DELL\Documents\Github_repo\UmodziBankATM\obj\Debug\UmodziBankATM.pdb

@@ -17,4 +17,4 @@ echo.
 echo BUILD SUCCESSFUL!
 echo Starting ATM...
 
-bin\Debug\UmodziBankATM48.exe
+bin\Debug\UmodziBankATM.exe

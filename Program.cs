@@ -2,7 +2,7 @@
 using System;
 using System.Windows.Forms;
 
-namespace UmodziBankATM48
+namespace UmodziBankATM
 {
     static class Program
     {
