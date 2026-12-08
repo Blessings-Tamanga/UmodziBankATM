@@ -38,6 +38,7 @@
     <Compile Include="Data\AccountRepository.cs" />
     <Compile Include="Services\AuthenticationService.cs" />
     <Compile Include="Services\AccountService.cs" />
+    <Compile Include="Models\Transaction.cs" />
 </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 
