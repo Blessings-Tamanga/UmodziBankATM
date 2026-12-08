@@ -38,6 +38,14 @@ namespace UmodziBankATM
 
             AccountService accountService = new AccountService(repository);
 
+            // Initialize transaction storage.
+            TransactionRepository transactionRepository =
+                new TransactionRepository();
+
+            // Initialize transaction service.
+            TransactionService transactionService =
+                new TransactionService(repository, transactionRepository);
+
             Console.WriteLine("=================================");
             Console.WriteLine("       UMODZI BANK ATM");
             Console.WriteLine("=================================");
@@ -73,7 +81,11 @@ namespace UmodziBankATM
                         Console.WriteLine("========== ACCOUNT MENU ==========");
                         Console.WriteLine("1. Balance Inquiry");
                         Console.WriteLine("2. Account Details");
-                        Console.WriteLine("3. Logout");
+                        Console.WriteLine("3. Mini Statement");
+                        Console.WriteLine("4. Cash Withdrawal");
+                        Console.WriteLine("5. Cash Deposit");
+                        Console.WriteLine("6. Fund Transfer");
+                        Console.WriteLine("7. Logout");
                         Console.Write("Select an option: ");
 
                         string choice = Console.ReadLine();
@@ -99,6 +111,77 @@ namespace UmodziBankATM
                                 break;
 
                             case "3":
+                                var history = transactionRepository
+                                    .GetLatestTransactions(accountNumber, 5);
+
+                                Console.WriteLine("\n===== MINI STATEMENT =====");
+
+                                foreach (var transaction in history)
+                                {
+                                    Console.WriteLine(
+                                        transaction.TransactionDate.ToString("g") +
+                                        " | " + transaction.TransactionType +
+                                        " | MWK " + transaction.Amount.ToString("N2"));
+                                }
+
+                                break;
+
+                            case "4":
+                                Console.Write("Enter withdrawal amount: MWK ");
+                                if (decimal.TryParse(Console.ReadLine(), out decimal withdrawal))
+                                {
+                                    bool withdrawn =
+                                        transactionService.Withdraw(accountNumber, withdrawal);
+
+                                    Console.WriteLine(withdrawn
+                                        ? "Withdrawal successful."
+                                        : "Withdrawal failed. Check amount and balance.");
+                                }
+                                else
+                                {
+                                    Console.WriteLine("Invalid amount.");
+                                }
+                                break;
+
+                            case "5":
+                                Console.Write("Enter deposit amount: MWK ");
+                                if (decimal.TryParse(Console.ReadLine(), out decimal deposit))
+                                {
+                                    bool deposited =
+                                        transactionService.Deposit(accountNumber, deposit);
+
+                                    Console.WriteLine(deposited
+                                        ? "Deposit successful."
+                                        : "Deposit failed. Check the amount.");
+                                }
+                                else
+                                {
+                                    Console.WriteLine("Invalid amount.");
+                                }
+                                break;
+
+                            case "6":
+                                Console.Write("Enter recipient account number: ");
+                                string recipient = Console.ReadLine();
+
+                                Console.Write("Enter transfer amount: MWK ");
+                                if (decimal.TryParse(Console.ReadLine(), out decimal transfer))
+                                {
+                                    bool transferred =
+                                        transactionService.Transfer(
+                                            accountNumber, recipient, transfer);
+
+                                    Console.WriteLine(transferred
+                                        ? "Transfer successful."
+                                        : "Transfer failed. Check recipient, amount and balance.");
+                                }
+                                else
+                                {
+                                    Console.WriteLine("Invalid amount.");
+                                }
+                                break;
+
+                            case "7":
                                 Console.WriteLine("Logging out...");
                                 break;
 
@@ -107,8 +190,9 @@ namespace UmodziBankATM
                                 break;
                         }
 
-                        if (choice == "3")
-                            break;
+                        if (choice == "7") {
+                             break; 
+                             }
                     }
                 }
                 else

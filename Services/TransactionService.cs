@@ -1,3 +1,4 @@
+
 using System;
 using UmodziBankATM.Data;
 using UmodziBankATM.Models;
@@ -40,7 +41,9 @@ namespace UmodziBankATM.Services
                 return false;
 
             account.Balance -= amount;
-            accountRepository.UpdateAccount(account);
+
+            if (!accountRepository.UpdateAccount(account))
+                return false;
 
             RecordTransaction(accountNumber, "Withdrawal", amount,
                 "Cash withdrawal");
@@ -56,11 +59,14 @@ namespace UmodziBankATM.Services
 
             if (account == null ||
                 !IsValidAmount(amount) ||
-                amount > MAX_DEPOSIT)
+                amount > MAX_DEPOSIT ||
+                account.Balance > decimal.MaxValue - amount)
                 return false;
 
             account.Balance += amount;
-            accountRepository.UpdateAccount(account);
+
+            if (!accountRepository.UpdateAccount(account))
+                return false;
 
             RecordTransaction(accountNumber, "Deposit", amount,
                 "Cash deposit");
@@ -85,16 +91,27 @@ namespace UmodziBankATM.Services
                 senderNumber == recipientNumber ||
                 !IsValidAmount(amount) ||
                 amount > MAX_TRANSFER ||
-                sender.Balance < amount)
+                sender.Balance < amount ||
+                recipient.Balance > decimal.MaxValue - amount)
                 return false;
+
+            decimal originalSenderBalance = sender.Balance;
+            decimal originalRecipientBalance = recipient.Balance;
 
             string referenceId = Guid.NewGuid().ToString();
 
             sender.Balance -= amount;
             recipient.Balance += amount;
 
-            accountRepository.UpdateAccount(sender);
-            accountRepository.UpdateAccount(recipient);
+            if (!accountRepository.UpdateAccount(sender))
+                return false;
+
+            if (!accountRepository.UpdateAccount(recipient))
+            {
+                sender.Balance = originalSenderBalance;
+                accountRepository.UpdateAccount(sender);
+                return false;
+            }
 
             RecordTransaction(senderNumber, "Transfer Out",
                 amount, "Transfer to " + recipientNumber, referenceId);
