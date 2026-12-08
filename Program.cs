@@ -1,23 +1,90 @@
-
 using System;
-using System.Windows.Forms;
+using UmodziBankATM.Data;
+using UmodziBankATM.Models;
+using UmodziBankATM.Services;
+using System.Linq;
 
 namespace UmodziBankATM
 {
-    static class Program
+    class Program
     {
-        [STAThread]
-        static void Main()
+        static void Main(string[] args)
         {
-            Application.EnableVisualStyles();
-            Application.SetCompatibleTextRenderingDefault(false);
+            // Initialize account storage.
+            AccountRepository repository = new AccountRepository();
 
-            Form window = new Form();
-            window.Text = "Umodzi Bank ATM - Framework 4.8";
-            window.Width = 800;
-            window.Height = 500;
+            // Register demo accounts.
+            repository.AddAccount(new BankAccount
+            {
+                AccountNumber = "1002003001",
+                AccountHolderName = "Tapiwa Tamanga",
+                PIN = "1234",
+                Balance = 850000m,
+                CardNumber = "CARD001"
+            });
 
-            Application.Run(window);
+            repository.AddAccount(new BankAccount
+            {
+                AccountNumber = "1002003002",
+                AccountHolderName = "Tadala Phiri",
+                PIN = "4321",
+                Balance = 320000m,
+                CardNumber = "CARD002"
+            });
+
+            // Initialize authentication service.
+            AuthenticationService authentication =
+                new AuthenticationService(repository);
+
+            Console.WriteLine("=================================");
+            Console.WriteLine("       UMODZI BANK ATM");
+            Console.WriteLine("=================================");
+
+            Console.WriteLine("Registered accounts: " +
+                repository.GetAllAccounts().Count());
+
+            Console.WriteLine();
+
+            while (true)
+            {
+                Console.Write("Enter account number (or EXIT): ");
+                string accountNumber = Console.ReadLine();
+
+                if (accountNumber == null ||
+                    accountNumber.Trim().ToUpper() == "EXIT")
+                    break;
+
+                Console.Write("Enter PIN: ");
+                string pin = Console.ReadLine();
+
+                bool authenticated =
+                    authentication.Authenticate(accountNumber, pin);
+
+                if (authenticated)
+                {
+                    BankAccount account =
+                        repository.FindAccount(accountNumber);
+
+                    Console.WriteLine();
+                    Console.WriteLine("Authentication successful!");
+                    Console.WriteLine("Welcome, " +
+                        account.AccountHolderName);
+                    Console.WriteLine("Balance: MWK " +
+                        account.Balance.ToString("N2"));
+                }
+                else
+                {
+                    Console.WriteLine();
+                    Console.WriteLine("Authentication failed.");
+
+                    Console.WriteLine("Attempts remaining: " +
+                        authentication.GetRemainingAttempts(accountNumber));
+                }
+
+                Console.WriteLine();
+            }
+
+            Console.WriteLine("ATM testing session ended.");
         }
     }
 }

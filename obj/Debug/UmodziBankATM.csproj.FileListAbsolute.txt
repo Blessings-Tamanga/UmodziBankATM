@@ -1,0 +1,6 @@
+C:\Users\DELL\Documents\Github_repo\UmodziBankATM\bin\Debug\UmodziBankATM.exe
+C:\Users\DELL\Documents\Github_repo\UmodziBankATM\bin\Debug\UmodziBankATM.pdb
+C:\Users\DELL\Documents\Github_repo\UmodziBankATM\obj\Debug\UmodziBankATM.csproj.AssemblyReference.cache
+C:\Users\DELL\Documents\Github_repo\UmodziBankATM\obj\Debug\UmodziBankATM.csproj.CoreCompileInputs.cache
+C:\Users\DELL\Documents\Github_repo\UmodziBankATM\obj\Debug\UmodziBankATM.exe
+C:\Users\DELL\Documents\Github_repo\UmodziBankATM\obj\Debug\UmodziBankATM.pdb
