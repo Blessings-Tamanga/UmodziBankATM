@@ -35,7 +35,7 @@ namespace UmodziBankATM
             // Initialize authentication service.
             AuthenticationService authentication =
                 new AuthenticationService(repository);
-                
+
             AccountService accountService = new AccountService(repository);
 
             Console.WriteLine("=================================");
@@ -64,15 +64,52 @@ namespace UmodziBankATM
 
                 if (authenticated)
                 {
-                    BankAccount account =
-                        repository.FindAccount(accountNumber);
-
                     Console.WriteLine();
                     Console.WriteLine("Authentication successful!");
-                    Console.WriteLine("Welcome, " +
-                        account.AccountHolderName);
-                    Console.WriteLine("Balance: MWK " +
-                        account.Balance.ToString("N2"));
+
+                    while (true)
+                    {
+                        Console.WriteLine();
+                        Console.WriteLine("========== ACCOUNT MENU ==========");
+                        Console.WriteLine("1. Balance Inquiry");
+                        Console.WriteLine("2. Account Details");
+                        Console.WriteLine("3. Logout");
+                        Console.Write("Select an option: ");
+
+                        string choice = Console.ReadLine();
+
+                        switch (choice)
+                        {
+                            case "1":
+                                decimal? balance =
+                                    accountService.GetAccountBalance(accountNumber);
+
+                                Console.WriteLine("Current Balance: MWK " +
+                                    balance.Value.ToString("N2"));
+                                break;
+
+                            case "2":
+                                BankAccount account =
+                                    accountService.GetAccountDetails(accountNumber);
+
+                                Console.WriteLine("Account Number: " +
+                                    account.AccountNumber);
+                                Console.WriteLine("Account Holder: " +
+                                    account.AccountHolderName);
+                                break;
+
+                            case "3":
+                                Console.WriteLine("Logging out...");
+                                break;
+
+                            default:
+                                Console.WriteLine("Invalid option. Try again.");
+                                break;
+                        }
+
+                        if (choice == "3")
+                            break;
+                    }
                 }
                 else
                 {
